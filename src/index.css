@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #1a1510 0%, #2C2416 50%, #1a1510 100%);
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .chess-piece {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1;
+    user-select: none;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.4));
+    transition: transform 0.1s ease;
+  }
+
+  .chess-piece:hover {
+    transform: scale(1.05);
+  }
+
+  .chess-piece.dragging {
+    transform: scale(1.15);
+    z-index: 100;
+    cursor: grabbing;
+  }
+
+  .square-highlight {
+    position: relative;
+  }
+
+  .square-highlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .square-highlight.selected::after {
+    background: rgba(255, 215, 0, 0.6);
+  }
+
+  .square-highlight.valid::after {
+    background: radial-gradient(circle, rgba(0, 180, 0, 0.5) 30%, transparent 30%);
+  }
+
+  .square-highlight.last-move::after {
+    background: rgba(255, 255, 0, 0.3);
+  }
+
+  .square-highlight.check::after {
+    background: rgba(255, 0, 0, 0.5);
+    animation: pulse-check 1s ease-in-out infinite;
+  }
+
+  @keyframes pulse-check {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+  }
+
+  .move-history-item {
+    transition: background-color 0.2s ease;
+  }
+
+  .move-history-item:hover {
+    background-color: rgba(139, 69, 19, 0.3);
+  }
+
+  .move-history-item.active {
+    background-color: rgba(139, 69, 19, 0.5);
+  }
+
+  .board-flip {
+    transition: transform 0.5s ease;
+  }
+
+  .board-flip.flipped {
+    transform: rotate(180deg);
+  }
+
+  .sound-btn:active {
+    transform: scale(0.95);
+  }
+}
